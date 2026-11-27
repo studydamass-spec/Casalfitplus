@@ -393,7 +393,11 @@ document.getElementById('cf-recovery').onclick = async () => {
     ? error.message
     : 'Se o e-mail estiver cadastrado, você receberá instruções de recuperação.';
 };
-
+supabaseClient.auth.getSession().then(({ data }) => {
+  if (data.session) {
+    document.getElementById('casalfit-auth').style.display = 'none';
+  }
+});
 let activities=JSON.parse(localStorage.getItem('casalfitActivities')||'[]');
 
 function showPage(id,btn){
