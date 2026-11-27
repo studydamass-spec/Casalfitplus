@@ -307,6 +307,93 @@ nav .nav-icon{font-size:21px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+  
+// CONEXÃO COM SUPABASE
+const supabaseClient = window.supabase.createClient(
+  'https://ibcllzcadbvnsvhzjtpy.supabase.co',
+  'sb_publishable_Thj2eUDeaLlNdMpeaRzNfQ_8eXpaIxh'
+);
+
+// TELA DE AUTENTICAÇÃO
+document.body.insertAdjacentHTML('afterbegin', `
+  <div id="casalfit-auth" style="
+    position:relative;
+    z-index:9999;
+    background:#101010;
+    color:white;
+    padding:25px;
+    border-bottom:2px solid #b7ff00;
+    font-family:Arial,sans-serif;
+  ">
+    <h2 style="color:#b7ff00">CasalFit</h2>
+    <p>Acesse sua conta para continuar.</p>
+
+    <input id="cf-email" type="email"
+      placeholder="Seu e-mail"
+      autocomplete="email"
+      style="display:block;width:100%;padding:13px;margin:10px 0;box-sizing:border-box">
+
+    <input id="cf-password" type="password"
+      placeholder="Sua senha"
+      autocomplete="current-password"
+      style="display:block;width:100%;padding:13px;margin:10px 0;box-sizing:border-box">
+
+    <button id="cf-login" style="padding:12px;margin:5px;background:#b7ff00">
+      Entrar
+    </button>
+
+    <button id="cf-register" style="padding:12px;margin:5px">
+      Criar conta
+    </button>
+
+    <button id="cf-recovery" style="padding:12px;margin:5px">
+      Recuperar senha
+    </button>
+
+    <p id="cf-message" style="color:#b7ff00"></p>
+  </div>
+`);
+
+const cfMessage = document.getElementById('cf-message');
+
+document.getElementById('cf-register').onclick = async () => {
+  const email = document.getElementById('cf-email').value.trim();
+  const password = document.getElementById('cf-password').value;
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email,
+    password
+  });
+
+  cfMessage.textContent = error
+    ? error.message
+    : 'Cadastro iniciado. Verifique seu e-mail para confirmar a conta, se solicitado.';
+};
+
+document.getElementById('cf-login').onclick = async () => {
+  const email = document.getElementById('cf-email').value.trim();
+  const password = document.getElementById('cf-password').value;
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  cfMessage.textContent = error
+    ? error.message
+    : 'Login realizado com sucesso!';
+};
+
+document.getElementById('cf-recovery').onclick = async () => {
+  const email = document.getElementById('cf-email').value.trim();
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email);
+
+  cfMessage.textContent = error
+    ? error.message
+    : 'Se o e-mail estiver cadastrado, você receberá instruções de recuperação.';
+};
+
 let activities=JSON.parse(localStorage.getItem('casalfitActivities')||'[]');
 
 function showPage(id,btn){
