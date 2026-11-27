@@ -3,402 +3,380 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101010">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#10110f">
 <title>CasalFit</title>
 <style>
 :root {
-  --bg:#101010;
-  --card:#1c1c1c;
-  --green:#b7ff35;
-  --white:#fff;
-  --muted:#999;
+  --bg:#10110f;
+  --surface:#1b1d19;
+  --surface2:#242720;
+  --green:#b9ff38;
+  --white:#f7f8f4;
+  --muted:#92968c;
+  --line:#30342b;
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial,sans-serif;
-  padding-bottom:90px;
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ padding-bottom:100px;
 }
-header {
-  padding:25px 20px 12px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+header{
+ padding:22px 20px 15px;display:flex;
+ justify-content:space-between;align-items:center;
 }
-.logo {font-size:25px;font-weight:900}
-.logo span {color:var(--green)}
-.heart {color:var(--green);font-size:25px}
-main {padding:12px 18px}
-h2 {font-size:21px;margin:18px 0 12px}
-p {color:var(--muted);line-height:1.5}
-.card {
-  background:var(--card);
-  border-radius:19px;
-  padding:18px;
-  margin-bottom:15px;
+.brand{display:flex;align-items:center;gap:10px}
+.brand-icon{
+ width:39px;height:39px;border-radius:13px;
+ background:#27351b;display:grid;place-items:center;
+ color:var(--green);font-size:23px;
 }
-.welcome {
-  background:linear-gradient(135deg,#263719,#172010);
-  border:1px solid #425d28;
+.brand-name{font-size:23px;font-weight:900;letter-spacing:-1px}
+.brand-name span{color:var(--green)}
+.avatar{
+ width:39px;height:39px;border-radius:50%;
+ background:#30382a;border:1px solid #52643a;
+ display:grid;place-items:center;color:var(--green);
+ font-weight:bold;
 }
-.welcome h2 {font-size:25px;margin:5px 0}
-.green {color:var(--green)}
-.small {font-size:12px;color:var(--muted)}
-.stats {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
+main{padding:8px 18px}
+.page{display:none}
+.page.active{display:block;animation:appear .2s ease}
+@keyframes appear{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--muted);font-weight:700}
+h1{font-size:25px;letter-spacing:-.8px;margin:8px 0}
+h2{font-size:19px;margin:23px 0 13px;letter-spacing:-.4px}
+h3{font-size:15px;margin:0}
+p{color:var(--muted);font-size:13px;line-height:1.5}
+.green{color:var(--green)}
+.card{
+ background:var(--surface);border:1px solid var(--line);
+ border-radius:19px;padding:16px;margin-bottom:13px;
 }
-.stat {
-  background:var(--card);
-  padding:16px;
-  border-radius:16px;
+.hero{
+ background:linear-gradient(130deg,#28391b,#192016 75%);
+ border:1px solid #43582c;padding:19px;
 }
-.stat strong {font-size:25px;color:var(--green)}
-.week {
-  display:flex;
-  justify-content:space-between;
-  gap:5px;
-  text-align:center;
+.hero h1{font-size:25px;line-height:1.2}
+.hero p{margin-bottom:2px}
+.hero-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.pill{
+ background:#354927;color:var(--green);padding:7px 11px;
+ border-radius:30px;font-size:11px;font-weight:700;
 }
-.day {flex:1;font-size:12px;color:var(--muted)}
-.circle {
-  width:34px;height:34px;
-  border-radius:50%;
-  background:#303030;
-  margin:9px auto;
-  display:grid;
-  place-items:center;
+.section-heading{display:flex;justify-content:space-between;align-items:center}
+.section-heading h2{margin-bottom:12px}
+.link{background:none;border:0;color:var(--green);font-size:12px}
+.summary{
+ padding:12px 15px;display:grid;grid-template-columns:1fr 1fr;gap:10px;
 }
-.circle.active {
-  background:var(--green);
-  color:#111;
+.summary-item{display:flex;align-items:center;gap:10px}
+.summary-icon{
+ width:37px;height:37px;border-radius:12px;
+ display:grid;place-items:center;background:#303c23;color:var(--green);
+ font-size:18px;
 }
-.dots {color:var(--green);font-size:13px}
-.button {
-  border:0;
-  border-radius:12px;
-  background:var(--green);
-  color:#111;
-  padding:13px 17px;
-  font-weight:bold;
-  font-size:14px;
-  cursor:pointer;
+.summary-number{font-size:20px;font-weight:800}
+.summary-label{font-size:10px;color:var(--muted)}
+.week{display:flex;justify-content:space-between;gap:3px}
+.day{flex:1;text-align:center;font-size:11px;color:var(--muted)}
+.day-circle{
+ width:33px;height:33px;border-radius:50%;margin:9px auto 5px;
+ background:#2c2f29;display:grid;place-items:center;font-weight:600;
 }
-.button.secondary {
-  background:#303030;
-  color:white;
+.day-circle.active{background:var(--green);color:#18200e}
+.day-circle.today{border:1px solid var(--green)}
+.day-dots{height:12px;font-size:9px;color:var(--green)}
+.activity-row{display:flex;align-items:center;gap:12px;padding:11px 0}
+.activity-symbol{
+ width:43px;height:43px;border-radius:14px;
+ background:#303c23;color:var(--green);
+ display:grid;place-items:center;font-size:19px;
 }
-.activity {
-  display:flex;
-  align-items:center;
-  gap:13px;
-  margin:12px 0;
+.activity-info{flex:1;min-width:0}
+.activity-info strong{font-size:13px}
+.activity-info p{font-size:11px;margin:4px 0 0}
+.empty{text-align:center;padding:20px 8px;color:var(--muted);font-size:12px}
+.btn{
+ border:0;border-radius:13px;padding:14px 17px;
+ background:var(--green);color:#17200d;font-weight:800;
+ font-size:13px;width:100%;cursor:pointer;
 }
-.activity-icon {
-  background:#303a28;
-  color:var(--green);
-  width:45px;height:45px;
-  border-radius:13px;
-  display:grid;
-  place-items:center;
-  font-size:20px;
+.btn.secondary{background:var(--surface2);color:var(--white);border:1px solid var(--line)}
+input,select{
+ width:100%;background:var(--surface2);border:1px solid var(--line);
+ border-radius:12px;padding:14px;color:white;margin:8px 0 16px;
+ font-size:14px;
 }
-.activity-info {flex:1}
-.activity-info strong {font-size:14px}
-.activity-info p {font-size:12px;margin:5px 0}
-.medals {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:15px;
+label{font-size:12px;color:#c5c8bf}
+.profile-row{display:flex;align-items:center;gap:13px}
+.profile-avatar{
+ width:49px;height:49px;border-radius:50%;
+ background:#303c23;color:var(--green);
+ display:grid;place-items:center;font-size:19px;font-weight:800;
 }
-.medal-card {
-  background:var(--card);
-  padding:15px 8px;
-  border-radius:18px;
-  text-align:center;
+.profile-info{flex:1}
+.profile-info p{margin:4px 0 0;font-size:11px}
+.medals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.medal-card{
+ background:var(--surface);border:1px solid var(--line);
+ border-radius:18px;padding:15px 8px;text-align:center;
 }
-.medal {
-  width:90px;height:90px;
-  margin:8px auto 14px;
-  border-radius:50%;
-  transform-style:preserve-3d;
-  transition:transform .7s;
-  position:relative;
-  cursor:pointer;
+.medal{
+ width:91px;height:91px;margin:5px auto 13px;
+ position:relative;transform-style:preserve-3d;
+ transition:transform .8s;cursor:pointer;
 }
-.medal.flipped {transform:rotateY(180deg)}
-.face {
-  position:absolute;
-  inset:0;
-  border-radius:50%;
-  backface-visibility:hidden;
-  display:grid;
-  place-items:center;
-  border:5px solid #d6ff87;
-  background:radial-gradient(circle at 35% 30%,#e2ff9c,#83bd24 45%,#426c12);
-  box-shadow:inset 0 0 10px #fff8,0 5px 15px #0008;
-  color:#20320b;
-  font-size:30px;
+.medal.flipped{transform:rotateY(180deg)}
+.medal-face{
+ position:absolute;inset:0;border-radius:50%;
+ display:grid;place-items:center;backface-visibility:hidden;
+ border:5px solid #e0ff9d;
+ background:radial-gradient(circle at 30% 25%,#f0ffb7,#a5db43 45%,#47721c 90%);
+ box-shadow:inset 0 0 9px #fff9,0 5px 12px #0008;
+ color:#263b10;font-size:31px;
 }
-.back {
-  transform:rotateY(180deg);
-  background:radial-gradient(circle,#303030,#111);
-  color:var(--green);
-  border-color:var(--green);
-  font-size:12px;
-  padding:10px;
+.medal-back{
+ transform:rotateY(180deg);
+ background:radial-gradient(circle,#39432e,#171b14);
+ color:var(--green);border-color:var(--green);
+ font-size:11px;padding:12px;
 }
-.medal-card strong {font-size:13px}
-.medal-card p {font-size:11px}
-nav {
-  position:fixed;
-  bottom:0;left:0;right:0;
-  background:#181818;
-  border-top:1px solid #303030;
-  display:flex;
-  justify-content:space-around;
-  padding:12px 4px calc(12px + env(safe-area-inset-bottom));
-  z-index:5;
+.medal-card strong{font-size:12px}
+.medal-card p{font-size:10px;margin-bottom:0}
+nav{
+ position:fixed;bottom:0;left:0;right:0;z-index:10;
+ display:flex;justify-content:space-around;
+ background:#181a17;border-top:1px solid var(--line);
+ padding:10px 3px calc(10px + env(safe-area-inset-bottom));
 }
-nav button {
-  border:0;background:none;
-  color:#888;
-  font-size:11px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:5px;
+nav button{
+ flex:1;border:0;background:none;color:#858a7f;
+ display:flex;align-items:center;flex-direction:column;gap:4px;
+ font-size:10px;
 }
-nav button.active {color:var(--green)}
-nav span {font-size:21px}
-.page {display:none}
-.page.active {display:block}
-input,select {
-  width:100%;
-  padding:13px;
-  margin:7px 0 14px;
-  border:1px solid #444;
-  background:#292929;
-  color:white;
-  border-radius:10px;
-}
-label {font-size:13px;color:#ccc}
-.empty {text-align:center;padding:25px;color:var(--muted)}
+nav button.active{color:var(--green)}
+nav .nav-icon{font-size:21px}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">Casal<span>Fit</span></div>
-  <div class="heart">♥</div>
+ <div class="brand">
+  <div class="brand-icon">♥</div>
+  <div class="brand-name">Casal<span>Fit</span></div>
+ </div>
+ <div class="avatar">C</div>
 </header>
 
 <main>
 
-<section id="home" class="page active">
-  <div class="card welcome">
-    <p class="small">NOSSO ESPAÇO</p>
-    <h2>Treinando juntos.<br><span class="green">Crescendo juntos.</span></h2>
-    <p>Pequenas conquistas, grandes histórias.</p>
+<section class="page active" id="home">
+ <div class="card hero">
+  <div class="eyebrow">NOSSA JORNADA</div>
+  <h1>Mais fortes juntos.<br><span class="green">Um dia de cada vez.</span></h1>
+  <p>Pequenas conquistas constroem grandes histórias.</p>
+  <div class="hero-bottom">
+   <span class="pill">♥ Nossa dupla</span>
+   <span class="small">CasalFit</span>
   </div>
+ </div>
 
+ <div class="section-heading">
   <h2>Resumo da semana</h2>
-  <div class="stats">
-    <div class="stat">
-      <p class="small">Minhas atividades</p>
-      <strong id="myCount">0</strong>
-    </div>
-    <div class="stat">
-      <p class="small">Atividades da dupla</p>
-      <strong id="totalCount">0</strong>
-    </div>
+  <span class="eyebrow">ESTATÍSTICAS</span>
+ </div>
+ <div class="card summary">
+  <div class="summary-item">
+   <div class="summary-icon">✦</div>
+   <div><div class="summary-number" id="myCount">0</div><div class="summary-label">Minhas atividades</div></div>
   </div>
+  <div class="summary-item">
+   <div class="summary-icon">♥</div>
+   <div><div class="summary-number" id="totalCount">0</div><div class="summary-label">Atividades da dupla</div></div>
+  </div>
+ </div>
 
+ <div class="section-heading">
   <h2>Minha semana</h2>
-  <div class="card">
-    <div class="week" id="week"></div>
-    <p class="small">Dias com atividades registradas</p>
-  </div>
+  <span class="pill" id="streak">🔥 0 dias</span>
+ </div>
+ <div class="card">
+  <div class="week" id="week"></div>
+  <p class="small">Os pontos verdes indicam dias com registros.</p>
+ </div>
 
+ <div class="section-heading">
   <h2>Atividades recentes</h2>
-  <div class="card" id="recent">
-    <div class="empty">Suas atividades aparecerão aqui.</div>
-  </div>
-  <button class="button" onclick="showPage('activities')">+ Registrar atividade</button>
+  <button class="link" onclick="showPage('activities')">Ver todas</button>
+ </div>
+ <div class="card" id="recent">
+  <div class="empty">Suas atividades aparecerão aqui.</div>
+ </div>
+ <button class="btn" onclick="showPage('activities')">+ Registrar atividade</button>
 </section>
 
-<section id="activities" class="page">
-  <h2>Minhas atividades</h2>
-  <div class="card">
-    <label>Nome da atividade</label>
-    <input id="activityName" placeholder="Ex.: Treino de musculação">
-    <label>Duração (minutos)</label>
-    <input id="duration" type="number" min="1" placeholder="Ex.: 45">
-    <label>Participante</label>
-    <select id="person">
-      <option value="Você">Você</option>
-      <option value="Wallace">Wallace</option>
-    </select>
-    <button class="button" onclick="addActivity()">Salvar atividade</button>
-  </div>
-  <h2>Histórico</h2>
-  <div class="card" id="history">
-    <div class="empty">Nenhuma atividade registrada.</div>
-  </div>
+<section class="page" id="activities">
+ <div class="eyebrow">NOSSA ROTINA</div>
+ <h1>Atividades</h1>
+ <p>Registre cada movimento da nossa jornada.</p>
+ <div class="card">
+  <h3>Nova atividade</h3>
+  <p>Preencha os dados do registro.</p>
+  <label>Atividade</label>
+  <input id="activityName" placeholder="Ex.: Musculação">
+  <label>Duração em minutos</label>
+  <input id="duration" type="number" min="1" placeholder="Ex.: 45">
+  <label>Participante</label>
+  <select id="person">
+   <option value="Você">Você</option>
+   <option value="Wallace">Wallace</option>
+  </select>
+  <button class="btn" onclick="addActivity()">Salvar atividade</button>
+ </div>
+ <h2>Histórico</h2>
+ <div class="card" id="history">
+  <div class="empty">Nenhuma atividade registrada.</div>
+ </div>
 </section>
 
-<section id="achievements" class="page">
-  <h2>Nossas conquistas</h2>
-  <p>Medalhas especiais para celebrar cada etapa.</p>
-  <div class="medals">
-    <div class="medal-card">
-      <div class="medal" onclick="this.classList.toggle('flipped')">
-        <div class="face">★</div>
-        <div class="face back">Primeira conquista!</div>
-      </div>
-      <strong>Primeiro passo</strong>
-      <p>Começar nossa jornada.</p>
-    </div>
-    <div class="medal-card">
-      <div class="medal" onclick="this.classList.toggle('flipped')">
-        <div class="face">♥</div>
-        <div class="face back">Juntos somos melhores!</div>
-      </div>
-      <strong>Dupla unida</strong>
-      <p>Uma conquista compartilhada.</p>
-    </div>
-    <div class="medal-card">
-      <div class="medal" onclick="this.classList.toggle('flipped')">
-        <div class="face">⚡</div>
-        <div class="face back">Cada passo importa!</div>
-      </div>
-      <strong>Constância</strong>
-      <p>Construindo uma rotina.</p>
-    </div>
-    <div class="medal-card">
-      <div class="medal" onclick="this.classList.toggle('flipped')">
-        <div class="face">◆</div>
-        <div class="face back">Nossa história continua!</div>
-      </div>
-      <strong>Memórias</strong>
-      <p>Celebrando nossa trajetória.</p>
-    </div>
+<section class="page" id="achievements">
+ <div class="eyebrow">NOSSA EVOLUÇÃO</div>
+ <h1>Conquistas</h1>
+ <p>Cada medalha representa uma etapa da nossa história.</p>
+ <div class="medals">
+  <div class="medal-card">
+   <div class="medal" onclick="this.classList.toggle('flipped')">
+    <div class="medal-face">★</div><div class="medal-face medal-back">O começo de uma grande jornada!</div>
+   </div>
+   <strong>Primeiro passo</strong><p>Começamos juntos.</p>
   </div>
-  <p class="small">Toque nas medalhas para girá-las.</p>
+  <div class="medal-card">
+   <div class="medal" onclick="this.classList.toggle('flipped')">
+    <div class="medal-face">♥</div><div class="medal-face medal-back">Nossa força está na união!</div>
+   </div>
+   <strong>Dupla unida</strong><p>Uma conquista compartilhada.</p>
+  </div>
+  <div class="medal-card">
+   <div class="medal" onclick="this.classList.toggle('flipped')">
+    <div class="medal-face">⚡</div><div class="medal-face medal-back">A constância faz diferença!</div>
+   </div>
+   <strong>Constância</strong><p>Construindo hábitos.</p>
+  </div>
+  <div class="medal-card">
+   <div class="medal" onclick="this.classList.toggle('flipped')">
+    <div class="medal-face">◆</div><div class="medal-face medal-back">Mais uma memória para guardar!</div>
+   </div>
+   <strong>Memórias</strong><p>Nossa trajetória.</p>
+  </div>
+ </div>
+ <p class="small">Toque nas medalhas para girá-las.</p>
 </section>
 
-<section id="profile" class="page">
-  <h2>Nossos perfis</h2>
-  <div class="card">
-    <h3>Seu perfil</h3>
-    <p>Participante 1</p>
-    <p class="green" id="youStats">0 atividades registradas</p>
-  </div>
-  <div class="card">
-    <h3>Wallace</h3>
-    <p>Participante 2</p>
-    <p class="green" id="wallaceStats">0 atividades registradas</p>
-  </div>
-  <div class="card">
-    <h3>Sobre o CasalFit</h3>
-    <p>Um espaço para registrar atividades, acompanhar conquistas e compartilhar momentos.</p>
-    <p class="small">Versão inicial 1.0</p>
-  </div>
+<section class="page" id="profile">
+ <div class="eyebrow">IDENTIDADE</div>
+ <h1>Nossa dupla</h1>
+ <p>Dois perfis, uma jornada compartilhada.</p>
+ <div class="card profile-row">
+  <div class="profile-avatar">D</div>
+  <div class="profile-info"><h3>Você</h3><p id="youStats">0 atividades</p></div>
+  <span class="green">●</span>
+ </div>
+ <div class="card profile-row">
+  <div class="profile-avatar">W</div>
+  <div class="profile-info"><h3>Wallace</h3><p id="wallaceStats">0 atividades</p></div>
+  <span class="green">●</span>
+ </div>
+ <div class="card">
+  <h3>Sobre o CasalFit</h3>
+  <p>Um espaço para registrar atividades, acompanhar conquistas e celebrar a evolução da dupla.</p>
+  <div class="eyebrow">VERSÃO 2.0 · INTERFACE</div>
+ </div>
 </section>
 
 </main>
 
 <nav>
-  <button class="active" onclick="showPage('home',this)"><span>⌂</span>Início</button>
-  <button onclick="showPage('activities',this)"><span>＋</span>Atividades</button>
-  <button onclick="showPage('achievements',this)"><span>♛</span>Conquistas</button>
-  <button onclick="showPage('profile',this)"><span>◎</span>Perfil</button>
+ <button class="active" onclick="showPage('home',this)"><span class="nav-icon">⌂</span>Início</button>
+ <button onclick="showPage('activities',this)"><span class="nav-icon">＋</span>Atividades</button>
+ <button onclick="showPage('achievements',this)"><span class="nav-icon">♛</span>Conquistas</button>
+ <button onclick="showPage('profile',this)"><span class="nav-icon">◎</span>Perfil</button>
 </nav>
 
 <script>
-let activities = JSON.parse(localStorage.getItem('casalfitActivities') || '[]');
+let activities=JSON.parse(localStorage.getItem('casalfitActivities')||'[]');
 
-function showPage(id,btn) {
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  else {
-    const buttons=[...document.querySelectorAll('nav button')];
-    buttons[['home','activities','achievements','profile'].indexOf(id)].classList.add('active');
-  }
-  render();
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ else document.querySelectorAll('nav button')[['home','activities','achievements','profile'].indexOf(id)].classList.add('active');
+ render();
 }
 
-function addActivity() {
-  const name=document.getElementById('activityName').value.trim();
-  const duration=Number(document.getElementById('duration').value);
-  const person=document.getElementById('person').value;
-  if(!name || duration<1) {
-    alert('Preencha o nome e a duração da atividade.');
-    return;
-  }
-  activities.unshift({
-    name,duration,person,
-    date:new Date().toISOString()
-  });
-  localStorage.setItem('casalfitActivities',JSON.stringify(activities));
-  document.getElementById('activityName').value='';
-  document.getElementById('duration').value='';
-  render();
-  showPage('home');
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-function render() {
-  const you=activities.filter(a=>a.person==='Você');
-  const wallace=activities.filter(a=>a.person==='Wallace');
-  document.getElementById('myCount').textContent=you.length;
-  document.getElementById('totalCount').textContent=activities.length;
-  document.getElementById('youStats').textContent=you.length+' atividades registradas';
-  document.getElementById('wallaceStats').textContent=wallace.length+' atividades registradas';
-
-  const item=a=>`<div class="activity">
-    <div class="activity-icon">✦</div>
-    <div class="activity-info">
-      <strong>${escapeHTML(a.name)}</strong>
-      <p>${escapeHTML(a.person)} · ${a.duration} minutos</p>
-    </div>
-  </div>`;
-
-  document.getElementById('recent').innerHTML=
-    activities.length ? activities.slice(0,3).map(item).join('') :
-    '<div class="empty">Suas atividades aparecerão aqui.</div>';
-
-  document.getElementById('history').innerHTML=
-    activities.length ? activities.map(item).join('') :
-    '<div class="empty">Nenhuma atividade registrada.</div>';
-
-  const days=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-  const today=new Date();
-  const start=new Date(today);
-  start.setDate(today.getDate()-today.getDay());
-  document.getElementById('week').innerHTML=days.map((day,i)=>{
-    const date=new Date(start);
-    date.setDate(start.getDate()+i);
-    const active=activities.some(a=>{
-      const d=new Date(a.date);
-      return d.toDateString()===date.toDateString();
-    });
-    return `<div class="day">${day}<div class="circle ${active?'active':''}">${date.getDate()}</div><div class="dots">${active?'●':''}</div></div>`;
-  }).join('');
+function addActivity(){
+ const name=document.getElementById('activityName').value.trim();
+ const duration=Number(document.getElementById('duration').value);
+ const person=document.getElementById('person').value;
+ if(!name||!Number.isFinite(duration)||duration<1){
+  alert('Preencha a atividade e a duração corretamente.');
+  return;
+ }
+ activities.unshift({name,duration,person,date:new Date().toISOString()});
+ localStorage.setItem('casalfitActivities',JSON.stringify(activities));
+ document.getElementById('activityName').value='';
+ document.getElementById('duration').value='';
+ showPage('home');
 }
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g,c=>({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[c]));
+function render(){
+ const you=activities.filter(a=>a.person==='Você');
+ const wallace=activities.filter(a=>a.person==='Wallace');
+ document.getElementById('myCount').textContent=you.length;
+ document.getElementById('totalCount').textContent=activities.length;
+ document.getElementById('youStats').textContent=you.length+' atividades registradas';
+ document.getElementById('wallaceStats').textContent=wallace.length+' atividades registradas';
+
+ const item=a=>`<div class="activity-row">
+  <div class="activity-symbol">✦</div>
+  <div class="activity-info"><strong>${escapeHTML(a.name)}</strong>
+  <p>${escapeHTML(a.person)} · ${a.duration} minutos · ${new Date(a.date).toLocaleDateString('pt-BR')}</p></div>
+ </div>`;
+
+ document.getElementById('recent').innerHTML=activities.length?
+  activities.slice(0,3).map(item).join(''):'<div class="empty">Suas atividades aparecerão aqui.</div>';
+ document.getElementById('history').innerHTML=activities.length?
+  activities.map(item).join(''):'<div class="empty">Nenhuma atividade registrada.</div>';
+
+ const today=new Date();
+ const start=new Date(today);
+ start.setDate(today.getDate()-today.getDay());
+ const days=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+ document.getElementById('week').innerHTML=days.map((day,i)=>{
+  const date=new Date(start);
+  date.setDate(start.getDate()+i);
+  const active=activities.some(a=>new Date(a.date).toDateString()===date.toDateString());
+  return `<div class="day">${day}
+   <div class="day-circle ${active?'active':''} ${date.toDateString()===today.toDateString()?'today':''}">${date.getDate()}</div>
+   <div class="day-dots">${active?'●':''}</div></div>`;
+ }).join('');
+
+ let streak=0;
+ for(let i=0;i<366;i++){
+  const d=new Date(today);
+  d.setDate(today.getDate()-i);
+  if(activities.some(a=>new Date(a.date).toDateString()===d.toDateString()))streak++;
+  else if(i>0)break;
+ }
+ document.getElementById('streak').textContent='🔥 '+streak+' dias';
 }
 render();
 </script>
-
 </body>
 </html>
