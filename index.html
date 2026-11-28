@@ -485,19 +485,63 @@ function escapeHTML(s){
  return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-function addActivity(){
- const name=document.getElementById('activityName').value.trim();
- const duration=Number(document.getElementById('duration').value);
- const person=document.getElementById('person').value;
- if(!name||!Number.isFinite(duration)||duration<1){
-  alert('Preencha a atividade e a duração corretamente.');
-  return;
- }
- activities.unshift({name,duration,person,date:new Date().toISOString()});
- localStorage.setItem('casalfitActivities',JSON.stringify(activities));
- document.getElementById('activityName').value='';
- document.getElementById('duration').value='';
- showPage('home');
+async function addActivity(){
+  const name=document.getElementById('activityName').value.trim();
+  const duration=Number(document.getElementById('duration').value);
+
+  if(!name||!Number.isFinite(duration)||duration<1){
+    alert('Preencha a atividade e a duração corretamente.');
+    return;
+  }
+
+  const {data:{user},error:userError}=await supabaseClient.auth.getUser();
+
+  if(userError||!user){
+    alert('Faça login novamente.');
+    return;
+  }
+
+  const {data:membership,error:memberError}=await supabaseClient
+    .from('duo_members')
+    .select('duo_id')
+    .eq('user_id',user.id)
+    .single();
+
+  if(memberError||!membership){
+    alert('Não foi possível localizar sua dupla.');
+    return;
+  }
+
+  const {data:saved,error}=await supabaseClient
+    .from('activities')
+    .insert({
+      duo_id:membership.duo_id,
+      user_id:user.id,
+      activity_type:name,
+      duration_minutes:duration
+    })
+    .select()
+    .single();
+
+  if(error){
+    alert('Erro ao salvar atividade: '+error.message);
+    return;
+  }
+
+  activities.unshift({
+    id:saved.id,
+    name:name,
+    duration:duration,
+    person:'Você',
+    date:saved.created_at
+  });
+
+  localStorage.setItem('casalfitActivities',JSON.stringify(activities));
+
+  document.getElementById('activityName').value='';
+  document.getElementById('duration').value='';
+
+  showPage('home');
 }
 
 function render(){
