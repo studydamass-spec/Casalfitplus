@@ -508,7 +508,7 @@ async function addActivity(){
     .single();
 
   if(memberError||!membership){
-    alert('Não foi possível localizar sua dupla.');
+    alert('Erro ao localizar dupla: '+(memberError?.message||'Nenhuma participação encontrada'));
     return;
   }
 
