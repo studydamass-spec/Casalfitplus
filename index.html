@@ -356,6 +356,78 @@ document.body.insertAdjacentHTML('afterbegin', `
 
 const cfMessage = document.getElementById('cf-message');
 
+ // ÁREA DE CONEXÃO DA DUPLA
+ document.body.insertAdjacentHTML('beforeend', `
+   <div id="casalfit-duo" style="
+     display:none;
+     background:#101010;
+     color:white;
+     padding:20px;
+     margin:20px;
+     border:1px solid #b7ff00;
+     border-radius:12px;
+   ">
+     <h2 style="color:#b7ff00">Nossa dupla</h2>
+
+     <h3>Criar dupla</h3>
+     <input id="cf-duo-name" placeholder="Nome da dupla"
+       style="padding:12px;width:100%;box-sizing:border-box">
+     <button id="cf-create-duo" style="padding:12px;margin-top:8px">
+       Criar dupla
+     </button>
+
+     <h3>Entrar com convite</h3>
+     <input id="cf-invite-code" placeholder="Código de convite"
+       style="padding:12px;width:100%;box-sizing:border-box">
+     <button id="cf-join-duo" style="padding:12px;margin-top:8px">
+       Entrar na dupla
+     </button>
+
+     <p id="cf-duo-message" style="color:#b7ff00"></p>
+   </div>
+ `);
+
+ const cfDuoMessage = document.getElementById('cf-duo-message');
+
+ supabaseClient.auth.onAuthStateChange((event, session) => {
+   document.getElementById('casalfit-duo').style.display =
+     session ? 'block' : 'none';
+ });
+
+ document.getElementById('cf-create-duo').onclick = async () => {
+   const name = document.getElementById('cf-duo-name').value.trim();
+
+   if (!name) {
+     cfDuoMessage.textContent = 'Digite um nome para a dupla.';
+     return;
+   }
+
+   const { data, error } = await supabaseClient.rpc('create_duo', {
+     p_name: name
+   });
+
+   cfDuoMessage.textContent = error
+     ? error.message
+     : JSON.stringify(data);
+ };
+
+ document.getElementById('cf-join-duo').onclick = async () => {
+   const code = document.getElementById('cf-invite-code').value.trim();
+
+   if (!code) {
+     cfDuoMessage.textContent = 'Digite o código de convite.';
+     return;
+   }
+
+   const { data, error } = await supabaseClient.rpc('join_duo', {
+     p_invite_code: code
+   });
+
+   cfDuoMessage.textContent = error
+     ? error.message
+     : JSON.stringify(data);
+ };
+
 document.getElementById('cf-register').onclick = async () => {
   const email = document.getElementById('cf-email').value.trim();
   const password = document.getElementById('cf-password').value;
