@@ -390,9 +390,13 @@ const cfMessage = document.getElementById('cf-message');
  const cfDuoMessage = document.getElementById('cf-duo-message');
 
  supabaseClient.auth.onAuthStateChange((event, session) => {
-   document.getElementById('casalfit-duo').style.display =
-     session ? 'block' : 'none';
- });
+  document.getElementById('casalfit-duo').style.display =
+    session ? 'block' : 'none';
+
+  if (event === 'SIGNED_IN' && session) {
+    setTimeout(() => loadSharedActivities(), 0);
+  }
+});
 
  document.getElementById('cf-create-duo').onclick = async () => {
    const name = document.getElementById('cf-duo-name').value.trim();
@@ -465,13 +469,64 @@ document.getElementById('cf-recovery').onclick = async () => {
     ? error.message
     : 'Se o e-mail estiver cadastrado, você receberá instruções de recuperação.';
 };
-supabaseClient.auth.getSession().then(({ data }) => {
+supabaseClient.auth.getSession().then(async ({ data }) => {
   if (data.session) {
     document.getElementById('casalfit-auth').style.display = 'none';
+    await loadSharedActivities();
   }
 });
 let activities=JSON.parse(localStorage.getItem('casalfitActivities')||'[]');
+async function loadSharedActivities(){
+  const {data:{user},error:userError}=await supabaseClient.auth.getUser();
 
+  if(userError||!user) return;
+
+  const {data:membership,error:memberError}=await supabaseClient
+    .from('duo_members')
+    .select('duo_id')
+    .eq('user_id',user.id)
+    .single();
+
+  if(memberError||!membership){
+    console.error('Erro ao buscar dupla:',memberError);
+    return;
+  }
+
+  const {data:records,error}=await supabaseClient
+    .from('activities')
+    .select('id,user_id,activity_type,duration_minutes,activity_date,created_at')
+    .eq('duo_id',membership.duo_id)
+    .order('created_at',{ascending:false});
+
+  if(error){
+    console.error('Erro ao buscar atividades:',error);
+    return;
+  }
+
+  const userIds=[...new Set(records.map(item=>item.user_id))];
+
+  const {data:profiles, error:profileError}=await supabaseClient
+    .from('profiles')
+    .select('id,display_name')
+    .in('id',userIds);
+
+  if(profileError){
+    console.error('Erro ao buscar perfis:',profileError);
+    return;
+  }
+
+  activities=records.map(item=>({
+    id:item.id,
+    name:item.activity_type,
+    duration:item.duration_minutes,
+    person:profiles.find(p=>p.id===item.user_id)?.display_name || 'Participante',
+    date:item.activity_date
+  }));
+
+  localStorage.setItem('casalfitActivities',JSON.stringify(activities));
+
+  render();
+}
 function showPage(id,btn){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
