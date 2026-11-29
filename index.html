@@ -527,6 +527,26 @@ async function loadSharedActivities(){
 
   render();
 }
+  
+async function loadDietEntries(){
+  const {data:{user},error:userError}=await supabaseClient.auth.getUser();
+
+  if(userError||!user) return;
+
+  const {data:entries,error}=await supabaseClient
+    .from('diet_entries')
+    .select('*')
+    .eq('user_id',user.id)
+    .order('entry_date',{ascending:false});
+
+  if(error){
+    console.error('Erro ao carregar dietas:',error);
+    return;
+  }
+
+  window.dietEntries=entries;
+}
+
 function showPage(id,btn){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
